@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to match reference design - cream/beige background with coral red accent */
+  --background: #f5f0e8;
+  --foreground: #1a1a1a;
+  --card: #f5f0e8;
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+  --primary: #e8533c;
+  --primary-foreground: #f5f0e8;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #f5f0e8;
+  --muted: #f5f0e8;
+  --muted-foreground: #4a4a4a;
+  --accent: #a8c8e8;
+  --accent-foreground: #1a1a1a;
+  --destructive: #dc3545;
+  --destructive-foreground: #ffffff;
+  --border: #d4cfc6;
+  --input: #d4cfc6;
+  --ring: #e8533c;
+  --chart-1: #e8533c;
+  --chart-2: #a8c8e8;
+  --chart-3: #1a1a1a;
+  --chart-4: #f5f0e8;
+  --chart-5: #d4cfc6;
+  --radius: 0rem;
+  --sidebar: #f5f0e8;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #e8533c;
+  --sidebar-primary-foreground: #f5f0e8;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #f5f0e8;
+  --sidebar-border: #d4cfc6;
+  --sidebar-ring: #e8533c;
+}
+
+.dark {
+  /* 优化的深色主题配色方案 */
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #141414;
+  --card-foreground: #fafafa;
+  --popover: #1a1a1a;
+  --popover-foreground: #fafafa;
+  --primary: #e8533c;
+  --primary-foreground: #fafafa;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --muted: #1a1a1a;
+  --muted-foreground: #a3a3a3;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #262626;
+  --input: #262626;
+  --ring: #e8533c;
+  --chart-1: #e8533c;
+  --chart-2: #a8c8e8;
+  --chart-3: #6366f1;
+  --chart-4: #10b981;
+  --chart-5: #f59e0b;
+  --sidebar: #0f0f0f;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #e8533c;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: #262626;
+  --sidebar-ring: #e8533c;
+}
+
+@theme inline {
+  /* Added Fraunces for display headings to match reference rounded serif style */
+  --font-sans: "DM Sans", "Geist", "Geist Fallback", sans-serif;
+  --font-serif: "Fraunces", "Georgia", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* A4 print styles for Business Plan */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  .page-break {
+    page-break-after: always;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 10mm;
+  box-sizing: border-box;
+}
+
+@media screen {
+  .a4-page {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin: 20px auto;
+  }
+}
+
+/* Hide nextjs-portal in development (optional - not recommended as it disables dev tools) */
+/* Uncomment only if you really need to hide Next.js development tools */
+/*
+nextjs-portal {
+  display: none !important;
+}
+*/
+
+/* Remove white background from images */
+.remove-white-bg {
+  mix-blend-mode: multiply;
+  filter: contrast(1.1) brightness(1.05);
+}
